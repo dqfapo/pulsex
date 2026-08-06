@@ -1,0 +1,226 @@
+@import "tailwindcss";
+
+/* ─── Base Reset ─────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body, #root {
+  margin: 0; padding: 0;
+  height: 100%; width: 100%;
+  background: #000;
+  color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Scrollbar ──────────────────────────────────── */
+::-webkit-scrollbar { width: 0; height: 0; }
+
+/* ─── Glass ──────────────────────────────────────── */
+.glass {
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.glass-dark {
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(32px) saturate(200%);
+  -webkit-backdrop-filter: blur(32px) saturate(200%);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+/* ─── Neon Green ─────────────────────────────────── */
+.neon-green { color: #00FF66; }
+.neon-bg { background: #00FF66; }
+.neon-border { border-color: #00FF66; }
+.neon-glow { box-shadow: 0 0 20px rgba(0,255,102,0.5), 0 0 40px rgba(0,255,102,0.25); }
+.neon-text-glow { text-shadow: 0 0 12px rgba(0,255,102,0.8); }
+
+/* ─── Animations ─────────────────────────────────── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0.3deg); }
+  50% { transform: translateY(-14px) rotate(-0.3deg); }
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(0,255,102,0.4); }
+  50% { box-shadow: 0 0 40px rgba(0,255,102,0.9), 0 0 80px rgba(0,255,102,0.4); }
+}
+@keyframes sweep {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(400%); }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(100%); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes heartPop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.5); }
+  70% { transform: scale(0.9); }
+  100% { transform: scale(1); }
+}
+@keyframes equalizer {
+  0%, 100% { height: 4px; }
+  50% { height: 16px; }
+}
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes bounceIn {
+  0% { transform: scale(0.3); opacity: 0; }
+  50% { transform: scale(1.05); }
+  70% { transform: scale(0.9); }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes toastSlide {
+  0% { transform: translateY(-80px); opacity: 0; }
+  15% { transform: translateY(0); opacity: 1; }
+  85% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-80px); opacity: 0; }
+}
+@keyframes waveBar1 { 0%,100%{height:8px} 50%{height:20px} }
+@keyframes waveBar2 { 0%,100%{height:14px} 50%{height:6px} }
+@keyframes waveBar3 { 0%,100%{height:6px} 50%{height:18px} }
+@keyframes waveBar4 { 0%,100%{height:18px} 50%{height:8px} }
+@keyframes waveBar5 { 0%,100%{height:10px} 50%{height:22px} }
+
+.animate-float { animation: float 4s ease-in-out infinite; }
+.animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+.animate-sweep { animation: sweep 2.5s linear infinite; }
+.animate-fadeInUp { animation: fadeInUp 0.4s ease forwards; }
+.animate-slideInRight { animation: slideInRight 0.3s ease forwards; }
+.animate-heartPop { animation: heartPop 0.5s cubic-bezier(0.68,-0.55,0.265,1.55) forwards; }
+.animate-toast { animation: toastSlide 3s ease forwards; }
+.animate-bounceIn { animation: bounceIn 0.5s cubic-bezier(0.68,-0.55,0.265,1.55) forwards; }
+
+.wave-bar { display: inline-block; width: 3px; background: #00FF66; border-radius: 2px; margin: 0 1px; }
+.wave-bar:nth-child(1) { animation: waveBar1 0.7s ease-in-out infinite; }
+.wave-bar:nth-child(2) { animation: waveBar2 0.7s ease-in-out infinite 0.1s; }
+.wave-bar:nth-child(3) { animation: waveBar3 0.7s ease-in-out infinite 0.2s; }
+.wave-bar:nth-child(4) { animation: waveBar4 0.7s ease-in-out infinite 0.15s; }
+.wave-bar:nth-child(5) { animation: waveBar5 0.7s ease-in-out infinite 0.05s; }
+
+/* ─── Progress Bar ───────────────────────────────── */
+input[type=range] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  width: 100%;
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 16px; width: 16px;
+  border-radius: 50%;
+  background: #fff;
+  margin-top: -6px;
+  box-shadow: 0 0 6px rgba(0,255,102,0.6);
+}
+input[type=range]::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+}
+input[type=range].progress-track::-webkit-slider-runnable-track {
+  background: linear-gradient(to right, #00FF66 var(--val, 0%), rgba(255,255,255,0.15) var(--val, 0%));
+}
+input[type=range].volume-track::-webkit-slider-runnable-track {
+  background: linear-gradient(to right, rgba(255,255,255,0.8) var(--val, 0%), rgba(255,255,255,0.15) var(--val, 0%));
+}
+
+/* ─── Touch targets ──────────────────────────────── */
+.touch-target {
+  min-width: 48px; min-height: 48px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; position: relative;
+}
+.touch-target::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: inherit;
+}
+
+/* ─── RTL ────────────────────────────────────────── */
+[dir="rtl"] { text-align: right; }
+[dir="rtl"] .rtl-flip { transform: scaleX(-1); }
+
+/* ─── Skeleton ───────────────────────────────────── */
+.skeleton {
+  background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0.04) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* ─── Safe Area ──────────────────────────────────── */
+.safe-top { padding-top: env(safe-area-inset-top, 0px); }
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0px); }
+.pb-nav { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
+
+/* ─── Footer sweep ───────────────────────────────── */
+.footer-sweep { position: relative; overflow: hidden; }
+.footer-sweep::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+  animation: sweep 3s linear infinite;
+}
+
+/* ─── Active lyric ───────────────────────────────── */
+.lyric-active {
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-shadow: 0 0 20px rgba(0,255,102,0.8);
+  transform: scale(1.04);
+  transition: all 0.3s ease;
+}
+.lyric-inactive {
+  color: rgba(255,255,255,0.35);
+  font-size: 0.95rem;
+  font-weight: 400;
+  transition: all 0.3s ease;
+}
+
+/* ─── Tab underline ──────────────────────────────── */
+.tab-active-underline {
+  position: relative;
+}
+.tab-active-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px; left: 0; right: 0;
+  height: 2px;
+  background: #00FF66;
+  border-radius: 2px;
+  box-shadow: 0 0 8px rgba(0,255,102,0.6);
+}
+
+/* ─── Specular hit ripple ────────────────────────── */
+@keyframes ripple {
+  0% { transform: scale(0); opacity: 0.6; }
+  100% { transform: scale(3); opacity: 0; }
+}
+.ripple-effect {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.3);
+  width: 60px; height: 60px;
+  margin-left: -30px; margin-top: -30px;
+  animation: ripple 0.6s linear;
+  pointer-events: none;
+}

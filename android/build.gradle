@@ -1,0 +1,33 @@
+// Top-level build file for PulseX Android project
+
+buildscript {
+    ext {
+        kotlin_version = '1.9.24'
+        chaquopy_version = '15.0.1'
+        agp_version = '8.5.0'
+    }
+    repositories {
+        google()
+        mavenCentral()
+        maven { url 'https://chaquo.com/maven' }
+    }
+    dependencies {
+        classpath "com.android.tools.build:gradle:$agp_version"
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+        // Chaquopy – Python embedded runtime for Android
+        classpath "com.chaquo.python:gradle:$chaquopy_version"
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+        maven { url 'https://jitpack.io' }
+        maven { url 'https://chaquo.com/maven' }
+    }
+}
+
+task clean(type: Delete) {
+    delete rootProject.buildDir
+}

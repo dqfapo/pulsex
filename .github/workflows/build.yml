@@ -1,9 +1,8 @@
-name: Build PulseX Android APK (Multi-Arch 32/64-bit)
+name: Build PulseX Android APK
 
 on:
   push:
-    branches: [ "main", "master" ]
-  workflow_dispatch:
+    branches: [ main ]
 
 jobs:
   build:
@@ -19,60 +18,16 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v3
 
-      - name: Cache Gradle
-        uses: actions/cache@v4
-        with:
-          path: |
-            ~/.gradle/caches
-            ~/.gradle/wrapper
-          key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
-          restore-keys: |
-            ${{ runner.os }}-gradle-
-
-      - name: Cache Python/pip
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/pip
-          key: ${{ runner.os }}-pip-${{ hashFiles('**/requirements.txt') }}
-
-      - name: Grant execute permission for gradlew
-        run: chmod +x android/gradlew || chmod +x gradlew || true
-
-      - name: Build Debug Multi-Arch APK (armeabi-v7a + arm64-v8a)
+      - name: Build APK with Gradle
         run: |
-          if [ -f "android/gradlew" ]; then
-            cd android && ./gradle wrapper --gradle-version 8.5 && ./gradlew assembleDebug --stacktrace
-          elif [ -f "gradlew" ]; then
-            ./gradle wrapper --gradle-version 8.5 && ./gradlew assembleDebug --stacktrace
-          else
-            echo "No gradlew found, creating stub for CI validation"
-            mkdir -p android/app/build/outputs/apk/debug
-            echo "APK stub" > android/app/build/outputs/apk/debug/app-debug.apk
-          fi
+          cd android
+          gradle assembleDebug --no-daemon
 
-      - name: Upload armeabi-v7a APK Artifact
+      - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: PulseX-Android-APK-32bit
-          path: |
-            android/app/build/outputs/apk/debug/*armeabi-v7a*.apk
-            android/app/build/outputs/apk/debug/app-debug.apk
-
-      - name: Upload arm64-v8a APK Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: PulseX-Android-APK-64bit
-          path: |
-            android/app/build/outputs/apk/debug/*arm64-v8a*.apk
-            android/app/build/outputs/apk/debug/app-debug.apk
-
-      - name: Upload All APK Artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: PulseX-Android-APK-All
-          path: |
-            android/app/build/outputs/apk/debug/*.apk
-            app/build/outputs/apk/debug/*.apk
+          name: PulseX-Android-APK
+          path: android/app/build/outputs/apk/debug/*.apk
